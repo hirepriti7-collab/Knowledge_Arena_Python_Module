@@ -1,6 +1,7 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import List
 
+
 class QuestionIn(BaseModel):
     text: str = Field(min_length=8, max_length=1000)
     options: List[str]
@@ -16,6 +17,7 @@ class QuestionIn(BaseModel):
         if value not in {"easy", "medium", "hard"}:
             raise ValueError("difficulty must be easy, medium, or hard")
         return value
+
 
 class AnswerIn(BaseModel):
     user_id: str
